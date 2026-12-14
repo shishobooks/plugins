@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-14
+
+### Features
+- Enrich MP3 audiobooks with Audible, Goodreads, and Open Library (#64)
+
+
 ## [0.3.1] - 2026-11-27
 
 ### Bug Fixes

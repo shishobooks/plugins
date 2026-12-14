@@ -12,6 +12,63 @@
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/open-library-enricher/logo.svg",
       "versions": [
         {
+          "version": "0.5.2",
+          "manifestVersion": 1,
+          "releaseDate": "2026-12-14",
+          "changelog": "## [0.5.2] - 2026-12-14\n\n### Features\n- Enrich MP3 audiobooks with Audible, Goodreads, and Open Library (#64)\n",
+          "downloadUrl": "https://github.com/shishobooks/plugins/releases/download/open-library-enricher@0.5.2/open-library-enricher-0.5.2.zip",
+          "releaseUrl": "https://github.com/shishobooks/plugins/releases/tag/open-library-enricher@0.5.2",
+          "sha256": "b2fa4b7da569ec07c4ae2aa1f3577c2038bdf1f0ad52f24221b317b55f63b2d9",
+          "minShishoVersion": "0.0.23",
+          "capabilities": {
+            "metadataEnricher": {
+              "description": "Fetches metadata from Open Library API",
+              "fileTypes": [
+                "epub",
+                "m4b",
+                "mp3",
+                "pdf"
+              ],
+              "fields": [
+                "title",
+                "subtitle",
+                "authors",
+                "narrators",
+                "description",
+                "publisher",
+                "releaseDate",
+                "series",
+                "seriesNumber",
+                "genres",
+                "tags",
+                "cover",
+                "identifiers"
+              ]
+            },
+            "httpAccess": {
+              "description": "Calls Open Library API and fetches cover images",
+              "domains": [
+                "*.openlibrary.org",
+                "*.archive.org"
+              ]
+            },
+            "identifierTypes": [
+              {
+                "id": "openlibrary_work",
+                "name": "Open Library Work",
+                "urlTemplate": "https://openlibrary.org/works/{value}",
+                "pattern": "^OL\\d+W$"
+              },
+              {
+                "id": "openlibrary_edition",
+                "name": "Open Library Edition",
+                "urlTemplate": "https://openlibrary.org/books/{value}",
+                "pattern": "^OL\\d+M$"
+              }
+            ]
+          }
+        },
+        {
           "version": "0.5.1",
           "manifestVersion": 1,
           "releaseDate": "2026-11-27",
@@ -469,6 +526,58 @@
       "homepage": "https://github.com/shishobooks/plugins/tree/master/plugins/goodreads-enricher",
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/goodreads-enricher/logo.svg",
       "versions": [
+        {
+          "version": "0.7.4",
+          "manifestVersion": 1,
+          "releaseDate": "2026-12-14",
+          "changelog": "## [0.7.4] - 2026-12-14\n\n### Features\n- Enrich MP3 audiobooks with Audible, Goodreads, and Open Library (#64)\n",
+          "downloadUrl": "https://github.com/shishobooks/plugins/releases/download/goodreads-enricher@0.7.4/goodreads-enricher-0.7.4.zip",
+          "releaseUrl": "https://github.com/shishobooks/plugins/releases/tag/goodreads-enricher@0.7.4",
+          "sha256": "d6de124774aec57de983d826b875a9586d9410ffdb1e448898a092786852c186",
+          "minShishoVersion": "0.0.23",
+          "capabilities": {
+            "metadataEnricher": {
+              "description": "Fetches metadata from Goodreads via autocomplete API and book page scraping",
+              "fileTypes": [
+                "epub",
+                "m4b",
+                "mp3",
+                "pdf"
+              ],
+              "fields": [
+                "title",
+                "subtitle",
+                "authors",
+                "description",
+                "publisher",
+                "releaseDate",
+                "series",
+                "seriesNumber",
+                "genres",
+                "tags",
+                "cover",
+                "identifiers",
+                "url"
+              ]
+            },
+            "httpAccess": {
+              "description": "Calls Goodreads autocomplete API, fetches book pages, and provides cover image URLs",
+              "domains": [
+                "*.goodreads.com",
+                "i.gr-assets.com",
+                "m.media-amazon.com"
+              ]
+            },
+            "identifierTypes": [
+              {
+                "id": "goodreads",
+                "name": "Goodreads",
+                "urlTemplate": "https://www.goodreads.com/book/show/{value}",
+                "pattern": "^\\d+$"
+              }
+            ]
+          }
+        },
         {
           "version": "0.7.3",
           "manifestVersion": 1,
@@ -1283,6 +1392,69 @@
       "homepage": "https://github.com/shishobooks/plugins/tree/master/plugins/audible-enricher",
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/audible-enricher/logo.svg",
       "versions": [
+        {
+          "version": "0.3.2",
+          "manifestVersion": 1,
+          "releaseDate": "2026-12-14",
+          "changelog": "## [0.3.2] - 2026-12-14\n\n### Features\n- Enrich MP3 audiobooks with Audible, Goodreads, and Open Library (#64)\n",
+          "downloadUrl": "https://github.com/shishobooks/plugins/releases/download/audible-enricher@0.3.2/audible-enricher-0.3.2.zip",
+          "releaseUrl": "https://github.com/shishobooks/plugins/releases/tag/audible-enricher@0.3.2",
+          "sha256": "234601ccbdd3edccd3615777cbc27fed31c0846555160d4d8c0cd777bd9e5585",
+          "minShishoVersion": "0.0.28",
+          "capabilities": {
+            "metadataEnricher": {
+              "description": "Fetches audiobook metadata from Audible catalog API and Audnexus",
+              "fileTypes": [
+                "m4b",
+                "mp3"
+              ],
+              "fields": [
+                "title",
+                "subtitle",
+                "authors",
+                "narrators",
+                "description",
+                "publisher",
+                "releaseDate",
+                "series",
+                "seriesNumber",
+                "genres",
+                "tags",
+                "cover",
+                "identifiers",
+                "url",
+                "language",
+                "abridged"
+              ]
+            },
+            "httpAccess": {
+              "description": "Calls Audible catalog API, Audnexus API, and fetches cover images from Amazon CDN",
+              "domains": [
+                "api.audible.com",
+                "api.audible.co.uk",
+                "api.audible.de",
+                "api.audible.fr",
+                "api.audible.it",
+                "api.audible.es",
+                "api.audible.ca",
+                "api.audible.com.au",
+                "api.audible.in",
+                "api.audible.co.jp",
+                "api.audible.com.br",
+                "api.audnex.us",
+                "m.media-amazon.com"
+              ]
+            },
+            "identifierTypes": [
+              {
+                "id": "asin",
+                "name": "ASIN",
+                "urlTemplate": "https://www.audible.com/pd/{value}",
+                "pattern": "^(B[\\dA-Z]{9}|\\d{9}[\\dX])$"
+              }
+            ]
+          }
+        },
         {
           "version": "0.3.1",
           "manifestVersion": 1,

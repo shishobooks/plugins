@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.2] - 2026-12-14
+
+### Features
+- Enrich MP3 audiobooks with Audible, Goodreads, and Open Library (#64)
+
+
 ## [0.5.1] - 2026-11-27
 
 ### Bug Fixes
