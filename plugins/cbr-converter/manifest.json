@@ -9,10 +9,11 @@
   "license": "MIT",
   "capabilities": {
     "inputConverter": {
-      "description": "Repacks each CBR (a RAR or ZIP archive) as a CBZ beside it, and a .cbz that is really a RAR as \"Name (converted).cbz\". The original is kept.",
+      "description": "Repacks each CBR (a RAR or ZIP archive) as a CBZ beside it, and a .cbz that is really a RAR as \"Name (converted).cbz\".",
       "sourceTypes": ["cbr", "cbz"],
       "mimeTypes": ["application/vnd.rar", "application/zip"],
-      "targetType": "cbz"
+      "targetType": "cbz",
+      "replacesSource": true
     }
   }
 }
