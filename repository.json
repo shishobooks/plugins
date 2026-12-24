@@ -12,6 +12,66 @@
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/open-library-enricher/logo.svg",
       "versions": [
         {
+          "version": "0.5.3",
+          "manifestVersion": 1,
+          "releaseDate": "2026-12-24",
+          "changelog": "## [0.5.3] - 2026-12-24\n\n### Features\n- Enrich AZW3, KePub, and MOBI ebooks with Goodreads and Open Library (#65)\n",
+          "downloadUrl": "https://github.com/shishobooks/plugins/releases/download/open-library-enricher@0.5.3/open-library-enricher-0.5.3.zip",
+          "releaseUrl": "https://github.com/shishobooks/plugins/releases/tag/open-library-enricher@0.5.3",
+          "sha256": "55ee00dcd00a88bd2bb33aa3a4a5b49b9b63e4da15e01d5d29813c7c35f45d48",
+          "minShishoVersion": "0.0.23",
+          "capabilities": {
+            "metadataEnricher": {
+              "description": "Fetches metadata from Open Library API",
+              "fileTypes": [
+                "azw3",
+                "epub",
+                "kepub",
+                "m4b",
+                "mobi",
+                "mp3",
+                "pdf"
+              ],
+              "fields": [
+                "title",
+                "subtitle",
+                "authors",
+                "narrators",
+                "description",
+                "publisher",
+                "releaseDate",
+                "series",
+                "seriesNumber",
+                "genres",
+                "tags",
+                "cover",
+                "identifiers"
+              ]
+            },
+            "httpAccess": {
+              "description": "Calls Open Library API and fetches cover images",
+              "domains": [
+                "*.openlibrary.org",
+                "*.archive.org"
+              ]
+            },
+            "identifierTypes": [
+              {
+                "id": "openlibrary_work",
+                "name": "Open Library Work",
+                "urlTemplate": "https://openlibrary.org/works/{value}",
+                "pattern": "^OL\\d+W$"
+              },
+              {
+                "id": "openlibrary_edition",
+                "name": "Open Library Edition",
+                "urlTemplate": "https://openlibrary.org/books/{value}",
+                "pattern": "^OL\\d+M$"
+              }
+            ]
+          }
+        },
+        {
           "version": "0.5.2",
           "manifestVersion": 1,
           "releaseDate": "2026-12-14",
@@ -526,6 +586,61 @@
       "homepage": "https://github.com/shishobooks/plugins/tree/master/plugins/goodreads-enricher",
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/goodreads-enricher/logo.svg",
       "versions": [
+        {
+          "version": "0.7.5",
+          "manifestVersion": 1,
+          "releaseDate": "2026-12-24",
+          "changelog": "## [0.7.5] - 2026-12-24\n\n### Features\n- Enrich AZW3, KePub, and MOBI ebooks with Goodreads and Open Library (#65)\n",
+          "downloadUrl": "https://github.com/shishobooks/plugins/releases/download/goodreads-enricher@0.7.5/goodreads-enricher-0.7.5.zip",
+          "releaseUrl": "https://github.com/shishobooks/plugins/releases/tag/goodreads-enricher@0.7.5",
+          "sha256": "f877a98f24f3772e134534f6adb5296af0b6e41cf4ee1dee7a310f49c9017e94",
+          "minShishoVersion": "0.0.23",
+          "capabilities": {
+            "metadataEnricher": {
+              "description": "Fetches metadata from Goodreads via autocomplete API and book page scraping",
+              "fileTypes": [
+                "azw3",
+                "epub",
+                "kepub",
+                "m4b",
+                "mobi",
+                "mp3",
+                "pdf"
+              ],
+              "fields": [
+                "title",
+                "subtitle",
+                "authors",
+                "description",
+                "publisher",
+                "releaseDate",
+                "series",
+                "seriesNumber",
+                "genres",
+                "tags",
+                "cover",
+                "identifiers",
+                "url"
+              ]
+            },
+            "httpAccess": {
+              "description": "Calls Goodreads autocomplete API, fetches book pages, and provides cover image URLs",
+              "domains": [
+                "*.goodreads.com",
+                "i.gr-assets.com",
+                "m.media-amazon.com"
+              ]
+            },
+            "identifierTypes": [
+              {
+                "id": "goodreads",
+                "name": "Goodreads",
+                "urlTemplate": "https://www.goodreads.com/book/show/{value}",
+                "pattern": "^\\d+$"
+              }
+            ]
+          }
+        },
         {
           "version": "0.7.4",
           "manifestVersion": 1,

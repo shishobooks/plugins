@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.7.5] - 2026-12-24
+
+### Features
+- Enrich AZW3, KePub, and MOBI ebooks with Goodreads and Open Library (#65)
+
+
 ## [0.7.4] - 2026-12-14
 
 ### Features
