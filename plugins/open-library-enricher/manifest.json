@@ -11,8 +11,11 @@
     "metadataEnricher": {
       "description": "Fetches metadata from Open Library API",
       "fileTypes": [
+        "azw3",
         "epub",
+        "kepub",
         "m4b",
+        "mobi",
         "mp3",
         "pdf"
       ],
