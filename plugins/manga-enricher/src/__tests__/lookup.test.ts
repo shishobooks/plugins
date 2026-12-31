@@ -101,7 +101,7 @@ describe("searchForManga", () => {
       expect(mockedSearchSeries).not.toHaveBeenCalled();
       expect(results).toHaveLength(1);
       expect(results[0].confidence).toBe(1.0);
-      expect(results[0].title).toBe("One Piece v001");
+      expect(results[0].title).toBe("One Piece v1");
       expect(results[0].series).toBe("One Piece");
       expect(results[0].seriesNumber).toBe(1);
     });
@@ -199,25 +199,28 @@ describe("searchForManga", () => {
       const context = makeContext({ query: "One Piece v07.cbz" });
       const results = searchForManga(context);
       expect(results[0].seriesNumber).toBe(7);
-      // Title uses the standardized v{NNN} format.
-      expect(results[0].title).toBe("One Piece v007");
+      // Title uses the standardized v{N} format.
+      expect(results[0].title).toBe("One Piece v7");
     });
 
-    it("zero-pads volume numbers to three digits in the title", () => {
+    it("does not zero-pad volume numbers in the title", () => {
+      // Shisho titles carry no padding and sort by number value, so the
+      // title matches what Shisho's own CBZ filename parser produces.
       setupDefaultMocks();
       mockedSearchSeries.mockReturnValue([onePieceSeries]);
       mockedFetchSeries.mockReturnValue(onePieceSeries);
 
+      const contextPadded = makeContext({ query: "One Piece v001.cbz" });
+      expect(searchForManga(contextPadded)[0].title).toBe("One Piece v1");
+
       const contextTwoDigit = makeContext({ query: "One Piece v42.cbz" });
-      expect(searchForManga(contextTwoDigit)[0].title).toBe("One Piece v042");
+      expect(searchForManga(contextTwoDigit)[0].title).toBe("One Piece v42");
 
       const contextThreeDigit = makeContext({ query: "One Piece v103.cbz" });
       expect(searchForManga(contextThreeDigit)[0].title).toBe("One Piece v103");
     });
 
-    it("does not truncate four-digit-or-longer volume numbers", () => {
-      // The zero-padding is a minimum width, not a maximum. A theoretical
-      // v1000 manga should render as "v1000", not "v000".
+    it("keeps four-digit-or-longer volume numbers whole", () => {
       setupDefaultMocks();
       mockedSearchSeries.mockReturnValue([onePieceSeries]);
       mockedFetchSeries.mockReturnValue(onePieceSeries);
@@ -262,7 +265,7 @@ describe("searchForManga", () => {
       // The canonical associated title "Demon Slayer: Kimetsu no Yaiba"
       // is closest to the query and wins for display.
       expect(results[0].series).toBe("Demon Slayer: Kimetsu no Yaiba");
-      expect(results[0].title).toBe("Demon Slayer: Kimetsu no Yaiba v001");
+      expect(results[0].title).toBe("Demon Slayer: Kimetsu no Yaiba v1");
     });
 
     it("scores candidates against associated titles, not just the primary", () => {
@@ -320,7 +323,7 @@ describe("searchForManga", () => {
 
       expect(results).toHaveLength(1);
       // Display title snaps to the canonical MU associated title.
-      expect(results[0].title).toBe("365 Days to the Wedding v001");
+      expect(results[0].title).toBe("365 Days to the Wedding v1");
       expect(results[0].series).toBe("365 Days to the Wedding");
       expect(results[0].seriesNumber).toBe(1);
       // Confidence comes from the exact-match associated title, not
@@ -527,7 +530,7 @@ describe("searchForManga", () => {
       expect(mockedKodanshaSearch).not.toHaveBeenCalled();
       expect(mockedYenpressSearch).not.toHaveBeenCalled();
       expect(results).toHaveLength(1);
-      expect(results[0].title).toBe("One Piece v001");
+      expect(results[0].title).toBe("One Piece v1");
       expect(results[0].series).toBe("One Piece");
       // No per-volume scrape happened, but series-level fields are still
       // returned (including the English publisher picked from MU).
@@ -619,7 +622,7 @@ describe("searchForManga", () => {
       expect(mockedVizSearch).not.toHaveBeenCalled();
       expect(mockedKodanshaSearch).not.toHaveBeenCalled();
       expect(results).toHaveLength(1);
-      expect(results[0].title).toBe("One Piece v001");
+      expect(results[0].title).toBe("One Piece v1");
     });
 
     it("uses the parsed query title for the scraper, not MU's primary", () => {
@@ -652,8 +655,8 @@ describe("searchForManga", () => {
         undefined,
       );
       // Display fields should show the English title, not the romaji,
-      // and use the standardized v{NNN} volume format.
-      expect(results[0].title).toBe("Sweat and Soap v001");
+      // and use the standardized v{N} volume format.
+      expect(results[0].title).toBe("Sweat and Soap v1");
       expect(results[0].series).toBe("Sweat and Soap");
     });
 
@@ -699,7 +702,7 @@ describe("searchForManga", () => {
 
       // Only the main series survives.
       expect(results).toHaveLength(1);
-      expect(results[0].title).toBe("Fruits Basket v001");
+      expect(results[0].title).toBe("Fruits Basket v1");
       // fetchSeries is only called for the non-doujinshi candidate.
       expect(mockedFetchSeries).toHaveBeenCalledWith(100);
       expect(mockedFetchSeries).not.toHaveBeenCalledWith(200);
@@ -757,7 +760,7 @@ describe("searchForManga", () => {
       const results = searchForManga(context);
 
       expect(results).toHaveLength(1);
-      expect(results[0].title).toBe("One Piece v001");
+      expect(results[0].title).toBe("One Piece v1");
       expect(results[0].seriesNumber).toBe(1);
       expect(results[0].description).toContain("Monkey D. Luffy");
     });
@@ -820,7 +823,7 @@ describe("searchForManga", () => {
       const results = searchForManga(context);
 
       expect(results[0].series).toBe("Fruits Basket Collector's Edition");
-      expect(results[0].title).toBe("Fruits Basket Collector's Edition v001");
+      expect(results[0].title).toBe("Fruits Basket Collector's Edition v1");
     });
   });
 });
