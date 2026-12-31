@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-31
+
+### Features
+- Stop zero-padding volume numbers in manga titles (#66)
+
+
 ## [0.4.1] - 2026-11-27
 
 ### Bug Fixes
