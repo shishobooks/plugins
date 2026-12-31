@@ -276,15 +276,16 @@ function buildMetadata(
     }
   }
 
-  // Standardize the title format to `{Series} v{NNN}` — Shisho's own
-  // filename parser produces this shape, and publishers vary wildly
-  // ("One Piece, Vol. 1", "Wotakoi Volume 1", "Attack on Titan 1"),
-  // so we generate it ourselves rather than pass through whatever the
-  // scraper returned.
+  // Standardize the title format to `{Series} v{N}`, the shape Shisho's
+  // own filename parser produces. Publishers vary wildly ("One Piece,
+  // Vol. 1", "Wotakoi Volume 1", "Attack on Titan 1"), so we generate it
+  // ourselves rather than pass through whatever the scraper returned.
+  // The number is unpadded because Shisho sorts titles by number value
+  // and pads download names to the series' width on its own.
   if (metadata.series) {
     metadata.title =
       metadata.seriesNumber !== undefined
-        ? `${metadata.series} v${padVolumeNumber(metadata.seriesNumber)}`
+        ? `${metadata.series} v${metadata.seriesNumber}`
         : metadata.series;
   }
 
@@ -354,18 +355,6 @@ export function pickCanonicalTitle(
   }
 
   return best?.title;
-}
-
-/**
- * Format a volume number as a 3-digit zero-padded string, preserving
- * any fractional part. 1 -> "001", 12 -> "012", 123 -> "123", 2.5 -> "002.5".
- */
-function padVolumeNumber(n: number): string {
-  if (Number.isInteger(n)) {
-    return String(n).padStart(3, "0");
-  }
-  const [intPart, decPart] = String(n).split(".");
-  return `${intPart.padStart(3, "0")}.${decPart}`;
 }
 
 /**
