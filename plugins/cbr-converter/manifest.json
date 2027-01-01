@@ -10,8 +10,14 @@
   "capabilities": {
     "inputConverter": {
       "description": "Repacks each CBR (a RAR or ZIP archive), and each .cbz that is really a RAR, as a CBZ.",
-      "sourceTypes": ["cbr", "cbz"],
-      "mimeTypes": ["application/vnd.rar", "application/zip"],
+      "sourceTypes": [
+        "cbr",
+        "cbz"
+      ],
+      "mimeTypes": [
+        "application/vnd.rar",
+        "application/zip"
+      ],
       "targetType": "cbz",
       "replacesSource": true
     }

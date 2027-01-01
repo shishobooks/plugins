@@ -2357,7 +2357,33 @@
       "description": "Converts CBR comics to CBZ, copying every page and ComicInfo.xml exactly, so they open everywhere a CBZ does",
       "homepage": "https://github.com/shishobooks/plugins/tree/master/plugins/cbr-converter",
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/cbr-converter/logo.svg",
-      "versions": []
+      "versions": [
+        {
+          "version": "0.1.0",
+          "manifestVersion": 1,
+          "releaseDate": "2027-01-01",
+          "changelog": "## [0.1.0] - 2027-01-01\n\n### Features\n- Add the CBR Converter, which repacks CBRs as CBZs (#67)\n",
+          "downloadUrl": "https://github.com/shishobooks/plugins/releases/download/cbr-converter@0.1.0/cbr-converter-0.1.0.zip",
+          "releaseUrl": "https://github.com/shishobooks/plugins/releases/tag/cbr-converter@0.1.0",
+          "sha256": "d56e811c05e7a9c2729047e49d9978cc82f6ea68a97fc2857a2f6ad3184a5ad5",
+          "minShishoVersion": "0.15.0",
+          "capabilities": {
+            "inputConverter": {
+              "description": "Repacks each CBR (a RAR or ZIP archive), and each .cbz that is really a RAR, as a CBZ.",
+              "sourceTypes": [
+                "cbr",
+                "cbz"
+              ],
+              "mimeTypes": [
+                "application/vnd.rar",
+                "application/zip"
+              ],
+              "targetType": "cbz",
+              "replacesSource": true
+            }
+          }
+        }
+      ]
     }
   ]
 }
