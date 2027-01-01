@@ -1,6 +1,6 @@
-# CLAUDE.md
+# AGENTS.md
 
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+Guidance for coding agents (Claude Code, Codex, Pi, etc.) working in this repository.
 
 ## Build & Development Commands
 
@@ -43,20 +43,20 @@ This is a **pnpm workspaces monorepo** for Shisho application plugins. Each plug
 
 ### Build pipeline
 
-Plugins are TypeScript, bundled by esbuild (`esbuild.config.cjs`) into a single **IIFE** (`dist/<plugin-id>/main.js`) targeting **ES2020** with platform `neutral`. The IIFE exports a global `plugin` object. The build also copies `manifest.json` into the dist output. There are no Node.js APIs available at runtime — plugins run in a [goja](https://github.com/nicholasgasior/goja) JavaScript engine.
+Plugins are TypeScript, bundled by esbuild (`esbuild.config.cjs`) into a single **IIFE** (`dist/<plugin-id>/main.js`) targeting **ES2020** with platform `neutral`. The IIFE exports a global `plugin` object. The build also copies `manifest.json` into the dist output. There are no Node.js APIs available at runtime, because plugins run in a [goja](https://github.com/nicholasgasior/goja) JavaScript engine.
 
 ### Plugin structure
 
 Each plugin lives in `plugins/<plugin-id>/` with:
 
-- `manifest.json` — declares capabilities (`metadataEnricher`, `httpAccess`, `fileParser`, `inputConverter`, `outputGenerator`, etc.) and config schema
-- `src/index.ts` — entry point, exports a `ShishoPlugin` object with hook implementations
-- `package.json` — workspace-level package (version must match manifest)
-- `CHANGELOG.md` — per-plugin changelog (used by release process)
+- `manifest.json`: declares capabilities (`metadataEnricher`, `httpAccess`, `fileParser`, `inputConverter`, `outputGenerator`, etc.) and config schema
+- `src/index.ts`: entry point, exports a `ShishoPlugin` object with hook implementations
+- `package.json`: workspace-level package (version must match manifest)
+- `CHANGELOG.md`: per-plugin changelog (used by release process)
 
 ### Version pinning
 
-The `@shisho/plugin-sdk` version in `package.json` and the Docker image tag in `docker-compose.yml` must always be kept in sync — both track the same Shisho release. When updating one, update the other to match.
+The `@shisho/plugin-sdk` version in `package.json` and the Docker image tag in `docker-compose.yml` must always be kept in sync, since both track the same Shisho release. When updating one, update the other to match.
 
 ### Runtime environment
 
@@ -68,7 +68,7 @@ Per-plugin releases. Tags use format `<plugin-id>@<version>` (e.g., `open-librar
 
 ## Conventions
 
-- **Commit messages**: `[Category] Description` — categories: `Feature`/`Feat`, `Fix`, `Docs`/`Doc`, `Test`/`E2E`, `CI`/`CD`, `Chore`, `Init`, `Release`
+- **Commit messages**: `[Category] Description`, with categories `Feature`/`Feat`, `Fix`, `Docs`/`Doc`, `Test`/`E2E`, `CI`/`CD`, `Chore`, `Init`, `Release`
 - **Unused variables**: prefix with `_` (ESLint configured to allow this)
 - **Trailing commas**: required in multiline (`comma-dangle: always-multiline`)
-- **Import ordering**: enforced by Prettier plugin — builtin → third-party → project (`^@/`)
+- **Import ordering**: enforced by Prettier plugin: builtin → third-party → project (`^@/`)
