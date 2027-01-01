@@ -19,10 +19,12 @@ describe("planConversion", () => {
     });
   });
 
-  it("names the copy of a .cbz that is a RAR apart from the original", () => {
+  // Shisho puts a copy that would take the original's name beside it as
+  // "Saga 01 (converted).cbz", and gives an Upload's copy a folder of its own.
+  it("converts a .cbz that is a RAR to a CBZ of the same name", () => {
     expect(planConversion("/library/Saga/Saga 01.cbz", RAR)).toEqual({
       action: "convert",
-      outputName: "Saga 01 (converted).cbz",
+      outputName: "Saga 01.cbz",
     });
   });
 
@@ -58,7 +60,7 @@ describe("planConversion", () => {
     for (const mime of ["application/x-rar-compressed", "application/x-rar"]) {
       expect(planConversion("/library/Saga.cbz", mime)).toEqual({
         action: "convert",
-        outputName: "Saga (converted).cbz",
+        outputName: "Saga.cbz",
       });
     }
   });

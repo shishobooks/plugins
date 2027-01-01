@@ -8,15 +8,15 @@ import type { ArchiveErrorCode } from "@shisho/plugin-sdk";
  */
 const REASONS: Record<Exclude<ArchiveErrorCode, "entry_not_found">, string> = {
   password_protected:
-    "This comic's archive needs a password. Extract it with the password, pack its pages into a CBZ, and scan again.",
+    "This comic's archive needs a password. Extract it with the password, pack its pages into a CBZ, and add that to the library instead.",
   multi_part:
-    "This comic's archive is one part of several. Join the parts into one archive with a RAR tool, then scan again.",
+    "This comic's archive is one part of several. Join the parts into one archive with a RAR tool, then add that to the library instead.",
   damaged:
     "This comic's archive is damaged and can't be read. Replace it with a good copy.",
   too_large:
-    "This comic's archive is larger than Shisho will unpack. Split it into smaller comics.",
+    "This comic's archive is larger, or needs more memory to unpack, than Shisho allows. Repack its pages as a CBZ, or split it into smaller comics.",
   unsafe_entry:
-    "This comic's archive holds a link, two files of one name, or a file that would land outside its folder, so it wasn't unpacked.",
+    "This comic's archive holds a link, two files of one name, a file that would land outside its folder, or a name this server can't write, so it wasn't unpacked.",
   unsupported_format:
     "This file isn't a RAR or ZIP archive that Shisho can read. An archive made by a very old RAR version, or packed with an unusual compression method, can't be converted: repack its pages as a CBZ.",
 };

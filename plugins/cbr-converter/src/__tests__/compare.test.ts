@@ -33,11 +33,33 @@ describe("compareEntries", () => {
     expect(compareEntries(source, output)).toBeNull();
   });
 
-  it("reports a page the source holds twice and the copy once", () => {
-    const source = [file("001.jpg", 5000), file("001.jpg", 6000)];
-    expect(compareEntries(source, [file("001.jpg", 6000)])).toContain(
-      "001.jpg",
-    );
+  it("ignores the archive's own root folder", () => {
+    const source = [dir(""), file("001.jpg", 5000)];
+    expect(compareEntries(source, [file("001.jpg", 5000)])).toBeNull();
+  });
+
+  it("matches paths written with extra slashes or dots", () => {
+    const source = [
+      file("Chapter 1//001.jpg", 5000),
+      file("Chapter 1/./002.jpg", 6000),
+    ];
+    const output = [
+      dir("Chapter 1"),
+      file("Chapter 1/001.jpg", 5000),
+      file("Chapter 1/002.jpg", 6000),
+    ];
+    expect(compareEntries(source, output)).toBeNull();
+  });
+
+  // A ZIP entry can be marked as a folder and still hold a page's bytes.
+  // Extracting it makes an empty folder, so the page would be lost.
+  it("reports a folder that holds data", () => {
+    const source = [
+      file("001.jpg", 5000),
+      { path: "002.png", size: 6000, isDirectory: true },
+    ];
+    const output = [file("001.jpg", 5000), dir("002.png")];
+    expect(compareEntries(source, output)).toContain("002.png");
   });
 
   it("keeps an empty folder", () => {

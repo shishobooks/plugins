@@ -2354,7 +2354,7 @@
       "id": "cbr-converter",
       "name": "CBR Converter",
       "overview": "Converts CBR comics to CBZs, page for page, so Shisho can open them",
-      "description": "Converts CBR comics to CBZ during a scan, copying every page and ComicInfo.xml exactly",
+      "description": "Converts CBR comics to CBZ, copying every page and ComicInfo.xml exactly, so they open everywhere a CBZ does",
       "homepage": "https://github.com/shishobooks/plugins/tree/master/plugins/cbr-converter",
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/cbr-converter/logo.svg",
       "versions": []

@@ -2,7 +2,6 @@ import { compareEntries, pageCount } from "./compare";
 import { fileName, planConversion } from "./plan";
 import { reasonFor } from "./reasons";
 import type {
-  ArchiveEntry,
   ConvertResult,
   InputConverterContext,
   ShishoPlugin,
@@ -51,7 +50,7 @@ function convert(ctx: InputConverterContext): ConvertResult {
   if ("declined" in listed) {
     return listed.declined;
   }
-  const source: ArchiveEntry[] = listed.value;
+  const source = listed.value;
   if (pageCount(source) === 0) {
     return {
       success: false,
@@ -68,6 +67,8 @@ function convert(ctx: InputConverterContext): ConvertResult {
     return extracted.declined;
   }
 
+  // Only the entries are copied: an archive comment, where some tools keep
+  // ComicBookInfo metadata, isn't something the archive functions read.
   const targetPath = `${ctx.targetDir}/${plan.outputName}`;
   shisho.archive.createZip(pages, targetPath);
 

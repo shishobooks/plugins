@@ -36,8 +36,6 @@ beforeEach(() => {
   });
   shisho.archive.extract = vi.fn();
   shisho.archive.createZip = vi.fn();
-  shisho.log.info = vi.fn();
-  shisho.log.warn = vi.fn();
 });
 
 // Every line the plugin logs, at any level.
@@ -74,10 +72,10 @@ describe("convert", () => {
     );
   });
 
-  it("names the copy of a .cbz that is a RAR apart from it", () => {
+  it("converts a .cbz that is a RAR to a CBZ of the same name", () => {
     expect(convert("/library/Saga/Saga 01.cbz")).toEqual({
       success: true,
-      targetPath: "/tmp/target/Saga 01 (converted).cbz",
+      targetPath: "/tmp/target/Saga 01.cbz",
     });
   });
 

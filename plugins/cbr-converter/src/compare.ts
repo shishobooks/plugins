@@ -1,3 +1,4 @@
+import { fileName } from "./plan";
 import type { ArchiveEntry } from "@shisho/plugin-sdk";
 
 /**
@@ -5,7 +6,7 @@ import type { ArchiveEntry } from "@shisho/plugin-sdk";
  * a CBZ's pages: a JPEG, PNG, GIF, or WebP that isn't macOS metadata.
  */
 function isPageImage(path: string): boolean {
-  const name = path.substring(path.lastIndexOf("/") + 1);
+  const name = fileName(path);
   if (name.startsWith(".") || path.split("/").includes("__MACOSX")) {
     return false;
   }
@@ -18,15 +19,25 @@ export function pageCount(entries: ArchiveEntry[]): number {
 }
 
 /**
- * The files of a listing by path, with their sizes. An archive can hold two
- * entries of one path, and extracting it leaves one file, so each path keeps
- * every size.
+ * An entry's path as extracting it writes it, without the empty and "."
+ * parts that "a//b" and "a/./b" have. The archive's own root is "".
  */
-function files(entries: ArchiveEntry[]): Map<string, number[]> {
-  const result = new Map<string, number[]>();
+function clean(path: string): string {
+  return path
+    .split("/")
+    .filter((part) => part !== "" && part !== ".")
+    .join("/");
+}
+
+/**
+ * The files of a listing by path, with their sizes. Extracting fails on two
+ * entries of one path, so a listing that gets this far has one of each.
+ */
+function files(entries: ArchiveEntry[]): Map<string, number> {
+  const result = new Map<string, number>();
   for (const e of entries) {
     if (!e.isDirectory) {
-      result.set(e.path, [...(result.get(e.path) ?? []), e.size]);
+      result.set(clean(e.path), e.size);
     }
   }
   return result;
@@ -39,12 +50,13 @@ function files(entries: ArchiveEntry[]): Map<string, number[]> {
 function folders(entries: ArchiveEntry[]): Set<string> {
   const result = new Set<string>();
   for (const e of entries) {
-    const parts = e.path.split("/");
+    const parts = clean(e.path).split("/");
     const depth = e.isDirectory ? parts.length : parts.length - 1;
     for (let i = 1; i <= depth; i++) {
       result.add(parts.slice(0, i).join("/"));
     }
   }
+  result.delete("");
   return result;
 }
 
@@ -58,20 +70,21 @@ export function compareEntries(
   output: ArchiveEntry[],
 ): string | null {
   const problems: string[] = [];
+  // A ZIP entry can be marked as a folder and still hold data, which
+  // extracting it as a folder would drop.
+  for (const e of source) {
+    if (e.isDirectory && e.size > 0) {
+      problems.push(`${e.path} is a folder that holds ${e.size} bytes`);
+    }
+  }
   const sourceFiles = files(source);
   const outputFiles = files(output);
-  for (const [path, sizes] of sourceFiles) {
+  for (const [path, size] of sourceFiles) {
     const copied = outputFiles.get(path);
     if (copied === undefined) {
       problems.push(`${path} is missing`);
-    } else if (copied.length !== sizes.length) {
-      problems.push(
-        `${path} is there ${copied.length} times instead of ${sizes.length}`,
-      );
-    } else if (copied.join() !== sizes.join()) {
-      problems.push(
-        `${path} is ${copied.join(", ")} bytes instead of ${sizes.join(", ")}`,
-      );
+    } else if (copied !== size) {
+      problems.push(`${path} is ${copied} bytes instead of ${size}`);
     }
   }
   for (const path of outputFiles.keys()) {

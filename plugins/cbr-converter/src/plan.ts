@@ -15,14 +15,16 @@ const ZIP_TYPE = "application/zip";
  * Decides what to do with a file from its extension and the MIME type its
  * contents have:
  *
- * | Source | Contents   | Result                    |
- * | ------ | ---------- | ------------------------- |
- * | .cbr   | RAR or ZIP | `Name.cbz`                |
- * | .cbz   | RAR        | `Name (converted).cbz`    |
- * | .cbz   | ZIP        | nothing to do             |
+ * | Source | Contents   | Result          |
+ * | ------ | ---------- | --------------- |
+ * | .cbr   | RAR or ZIP | `Name.cbz`      |
+ * | .cbz   | RAR        | `Name.cbz`      |
+ * | .cbz   | ZIP        | nothing to do   |
  *
- * A .cbz that is a RAR keeps its name, so its copy needs another one.
- * Shisho leaves the "(converted)" out of the Book's title.
+ * A .cbz that is a RAR gets a copy of its own name. Shisho puts a copy that
+ * would take the original's name beside it as "Name (converted).cbz", leaves
+ * the "(converted)" out of the Book's title, and gives an Upload's copy a
+ * folder of its own.
  */
 export function planConversion(sourcePath: string, mimeType: string): Plan {
   const name = fileName(sourcePath);
@@ -38,10 +40,8 @@ export function planConversion(sourcePath: string, mimeType: string): Plan {
       reason: `This file isn't a RAR or ZIP archive (its contents are ${mimeType}), so it can't be converted.`,
     };
   }
-  if (ext === "cbz") {
-    return isZIP
-      ? { action: "nothing" }
-      : { action: "convert", outputName: `${base} (converted).cbz` };
+  if (ext === "cbz" && isZIP) {
+    return { action: "nothing" };
   }
   return { action: "convert", outputName: `${base}.cbz` };
 }

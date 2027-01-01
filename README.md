@@ -10,7 +10,7 @@ Official plugin repository for [Shisho](https://github.com/shishobooks/shisho), 
 | [Goodreads Enricher](plugins/goodreads-enricher/)       | Fetches book metadata and covers from [Goodreads](https://www.goodreads.com) via autocomplete and page scraping                                         |
 | [Audible Enricher](plugins/audible-enricher/)           | Fetches audiobook metadata from [Audible](https://www.audible.com) and [Audnexus](https://audnex.us)                                                    |
 | [Manga Enricher](plugins/manga-enricher/)               | Fetches manga metadata from [MangaUpdates](https://www.mangaupdates.com) and per-volume details from Viz Media, Kodansha USA, Yen Press, and Seven Seas |
-| [CBR Converter](plugins/cbr-converter/)                 | Converts CBR comics to CBZs during a scan, copying every page and ComicInfo.xml exactly, so Shisho can open them                                        |
+| [CBR Converter](plugins/cbr-converter/)                 | Converts CBR comics to CBZ, copying every page and ComicInfo.xml exactly, so they open everywhere a CBZ does                                            |
 
 ## Repository Structure
 
@@ -84,9 +84,10 @@ pnpm test:watch         # Watch mode
 
 Each plugin's `manifest.json` declares its capabilities:
 
-- **`metadataEnricher`** — what file types to handle and which metadata fields can be fetched
-- **`httpAccess`** — which external domains the plugin needs to reach
-- **`identifierTypes`** — custom identifier formats the plugin recognizes (e.g., Open Library Work IDs)
+- **`metadataEnricher`**: what file types to handle and which metadata fields can be fetched
+- **`inputConverter`**: what file types and MIME types to convert, and the file type it converts them to
+- **`httpAccess`**: which external domains the plugin needs to reach
+- **`identifierTypes`**: custom identifier formats the plugin recognizes (e.g., Open Library Work IDs)
 
 The `src/index.ts` entry point exports a `ShishoPlugin` object with hook implementations that Shisho calls at the appropriate time.
 
