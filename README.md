@@ -1,13 +1,16 @@
 # Shisho Plugins
 
-Official plugin repository for [Shisho](https://github.com/shishobooks/shisho), a self-hosted book library manager. Plugins extend Shisho with metadata enrichment, file parsing, and more.
+Official plugin repository for [Shisho](https://github.com/shishobooks/shisho), a self-hosted book library manager. Plugins extend Shisho with metadata enrichment, file conversion, and more.
 
 ## Available Plugins
 
-| Plugin                                                  | Description                                                                                                     |
-| ------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| [Open Library Enricher](plugins/open-library-enricher/) | Fetches book metadata, covers, and identifiers from [Open Library](https://openlibrary.org)'s free API          |
-| [Goodreads Enricher](plugins/goodreads-enricher/)       | Fetches book metadata and covers from [Goodreads](https://www.goodreads.com) via autocomplete and page scraping |
+| Plugin                                                  | Description                                                                                                                                             |
+| ------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Open Library Enricher](plugins/open-library-enricher/) | Fetches book metadata, covers, and identifiers from [Open Library](https://openlibrary.org)'s free API                                                  |
+| [Goodreads Enricher](plugins/goodreads-enricher/)       | Fetches book metadata and covers from [Goodreads](https://www.goodreads.com) via autocomplete and page scraping                                         |
+| [Audible Enricher](plugins/audible-enricher/)           | Fetches audiobook metadata from [Audible](https://www.audible.com) and [Audnexus](https://audnex.us)                                                    |
+| [Manga Enricher](plugins/manga-enricher/)               | Fetches manga metadata from [MangaUpdates](https://www.mangaupdates.com) and per-volume details from Viz Media, Kodansha USA, Yen Press, and Seven Seas |
+| [CBR Converter](plugins/cbr-converter/)                 | Converts CBR comics to CBZs during a scan, copying every page and ComicInfo.xml exactly, so Shisho can open them                                        |
 
 ## Repository Structure
 
