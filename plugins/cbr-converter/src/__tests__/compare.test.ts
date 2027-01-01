@@ -62,6 +62,24 @@ describe("compareEntries", () => {
     expect(compareEntries(source, output)).toContain("002.png");
   });
 
+  // A malformed ZIP64 size reads as negative, and extracting skips it.
+  it("reports a folder of any size but zero", () => {
+    const source = [
+      file("001.jpg", 5000),
+      { path: "002.png", size: -1, isDirectory: true },
+    ];
+    const output = [file("001.jpg", 5000), dir("002.png")];
+    expect(compareEntries(source, output)).toContain("002.png");
+  });
+
+  // Names in an old ZIP encoding can read as the same path and still
+  // extract as two files, so one size per path would hide a missing page.
+  it("reports two source entries that read as one path", () => {
+    const source = [file("\ufffd.jpg", 5000), file("\ufffd.jpg", 6000)];
+    const output = [file("\ufffd.jpg", 6000)];
+    expect(compareEntries(source, output)).toContain("more than once");
+  });
+
   it("keeps an empty folder", () => {
     const source = [file("001.jpg", 5000), dir("Extras")];
     expect(compareEntries(source, [file("001.jpg", 5000)])).toContain("Extras");

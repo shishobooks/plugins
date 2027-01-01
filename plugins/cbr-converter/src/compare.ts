@@ -30,17 +30,26 @@ function clean(path: string): string {
 }
 
 /**
- * The files of a listing by path, with their sizes. Extracting fails on two
- * entries of one path, so a listing that gets this far has one of each.
+ * The files of a listing by path, with their sizes, and the paths that more
+ * than one entry reads as. Extracting fails on two entries of one name, but
+ * names in an old ZIP encoding can read the same and still extract apart.
  */
-function files(entries: ArchiveEntry[]): Map<string, number> {
-  const result = new Map<string, number>();
+function files(entries: ArchiveEntry[]): {
+  sizes: Map<string, number>;
+  repeated: Set<string>;
+} {
+  const sizes = new Map<string, number>();
+  const repeated = new Set<string>();
   for (const e of entries) {
     if (!e.isDirectory) {
-      result.set(clean(e.path), e.size);
+      const path = clean(e.path);
+      if (sizes.has(path)) {
+        repeated.add(path);
+      }
+      sizes.set(path, e.size);
     }
   }
-  return result;
+  return { sizes, repeated };
 }
 
 /**
@@ -71,14 +80,18 @@ export function compareEntries(
 ): string | null {
   const problems: string[] = [];
   // A ZIP entry can be marked as a folder and still hold data, which
-  // extracting it as a folder would drop.
+  // extracting it as a folder would drop. A malformed ZIP64 size reads as
+  // negative.
   for (const e of source) {
-    if (e.isDirectory && e.size > 0) {
+    if (e.isDirectory && e.size !== 0) {
       problems.push(`${e.path} is a folder that holds ${e.size} bytes`);
     }
   }
-  const sourceFiles = files(source);
-  const outputFiles = files(output);
+  const { sizes: sourceFiles, repeated } = files(source);
+  const { sizes: outputFiles } = files(output);
+  for (const path of repeated) {
+    problems.push(`${path} is in the original more than once`);
+  }
   for (const [path, size] of sourceFiles) {
     const copied = outputFiles.get(path);
     if (copied === undefined) {
