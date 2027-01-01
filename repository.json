@@ -2359,6 +2359,31 @@
       "imageUrl": "https://raw.githubusercontent.com/shishobooks/plugins/master/plugins/cbr-converter/logo.svg",
       "versions": [
         {
+          "version": "0.1.1",
+          "manifestVersion": 1,
+          "releaseDate": "2027-01-01",
+          "changelog": "## [0.1.1] - 2027-01-01\n\n### Features\n- Give the CBR Converter a comic page logo (#68)\n",
+          "downloadUrl": "https://github.com/shishobooks/plugins/releases/download/cbr-converter@0.1.1/cbr-converter-0.1.1.zip",
+          "releaseUrl": "https://github.com/shishobooks/plugins/releases/tag/cbr-converter@0.1.1",
+          "sha256": "99a78364f1865f27cc6a11da8706448a73d2b982104032a0054e80a6cf5af549",
+          "minShishoVersion": "0.15.0",
+          "capabilities": {
+            "inputConverter": {
+              "description": "Repacks each CBR (a RAR or ZIP archive), and each .cbz that is really a RAR, as a CBZ.",
+              "sourceTypes": [
+                "cbr",
+                "cbz"
+              ],
+              "mimeTypes": [
+                "application/vnd.rar",
+                "application/zip"
+              ],
+              "targetType": "cbz",
+              "replacesSource": true
+            }
+          }
+        },
+        {
           "version": "0.1.0",
           "manifestVersion": 1,
           "releaseDate": "2027-01-01",
